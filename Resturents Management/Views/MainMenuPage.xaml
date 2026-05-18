@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Resturents_Management.Views.MainMenuPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F5F5F5">
+
+	<StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+		<Label Text="📋" FontSize="64" HorizontalOptions="Center"/>
+		<Label Text="Main Menu" FontSize="24" FontAttributes="Bold"
+               TextColor="#1A1A2E" HorizontalOptions="Center"/>
+		<Label Text="Coming Soon..." TextColor="#888" HorizontalOptions="Center"/>
+	</StackLayout>
+
+</ContentPage>

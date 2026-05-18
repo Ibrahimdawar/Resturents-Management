@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Resturents_Management.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Resturents_Management.ViewModels"
+    xmlns:models="clr-namespace:Resturents_Management.Models"
+    BackgroundColor="#F5F5F5">
+
+	<ContentPage.BindingContext>
+		<vm:DashboardViewModel/>
+	</ContentPage.BindingContext>
+
+	<Grid RowDefinitions="64,*">
+
+		<!-- HEADER BAR -->
+		<Frame Grid.Row="0" BackgroundColor="White" Padding="16,0"
+               HasShadow="True" CornerRadius="0">
+			<Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center">
+
+				<Button Grid.Column="0" Text="☰" FontSize="20"
+                        TextColor="#1A1A2E" BackgroundColor="Transparent"
+                        Clicked="OnMenuClicked" WidthRequest="40"/>
+
+				<Label Grid.Column="1" Text="Welcome back, Admin! 👋"
+                       FontSize="16" FontAttributes="Bold"
+                       TextColor="#1A1A2E" VerticalOptions="Center" Margin="8,0"/>
+
+				<Grid Grid.Column="2" WidthRequest="44" HeightRequest="44" Margin="0,0,8,0">
+					<Frame BackgroundColor="#F0F0F0" CornerRadius="22" Padding="0" HasShadow="False"/>
+					<Label Text="🔔" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center"/>
+					<Frame BackgroundColor="#EF4444" CornerRadius="8"
+                           WidthRequest="16" HeightRequest="16"
+                           Padding="0" HasShadow="False"
+                           HorizontalOptions="End" VerticalOptions="Start">
+						<Label Text="3" TextColor="White" FontSize="9"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+					</Frame>
+				</Grid>
+
+				<Frame Grid.Column="3" BackgroundColor="#E0E0E0" CornerRadius="22"
+                       WidthRequest="44" HeightRequest="44" Padding="0" HasShadow="False">
+					<Label Text="👤" FontSize="22"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+				</Frame>
+
+			</Grid>
+		</Frame>
+
+		<!-- SCROLLABLE BODY -->
+		<ScrollView Grid.Row="1">
+			<StackLayout Padding="16" Spacing="16">
+
+				<!-- STAT CARDS -->
+				<Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                      ColumnSpacing="12" RowSpacing="12">
+
+					<!-- Total Orders -->
+					<Frame Grid.Row="0" Grid.Column="0" BackgroundColor="White"
+                           CornerRadius="16" Padding="16" HasShadow="False">
+						<StackLayout Spacing="6">
+							<Frame BackgroundColor="#FFF0E6" CornerRadius="12"
+                                   WidthRequest="44" HeightRequest="44"
+                                   Padding="0" HasShadow="False" HorizontalOptions="Start">
+								<Label Text="🛍️" FontSize="20"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+							</Frame>
+							<Label Text="Total Orders" TextColor="#888" FontSize="12"/>
+							<Label Text="120" TextColor="#1A1A2E" FontSize="26" FontAttributes="Bold"/>
+							<Label FontSize="11">
+								<Label.FormattedText>
+									<FormattedString>
+										<Span Text="↑ 12% " TextColor="#22C55E" FontAttributes="Bold"/>
+										<Span Text="from yesterday" TextColor="#888"/>
+									</FormattedString>
+								</Label.FormattedText>
+							</Label>
+						</StackLayout>
+					</Frame>
+
+					<!-- Total Revenue -->
+					<Frame Grid.Row="0" Grid.Column="1" BackgroundColor="White"
+                           CornerRadius="16" Padding="16" HasShadow="False">
+						<StackLayout Spacing="6">
+							<Frame BackgroundColor="#E6F4EA" CornerRadius="12"
+                                   WidthRequest="44" HeightRequest="44"
+                                   Padding="0" HasShadow="False" HorizontalOptions="Start">
+								<Label Text="💰" FontSize="20"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+							</Frame>
+							<Label Text="Total Revenue" TextColor="#888" FontSize="12"/>
+							<Label Text="$2,450" TextColor="#1A1A2E" FontSize="22" FontAttributes="Bold"/>
+							<Label FontSize="11">
+								<Label.FormattedText>
+									<FormattedString>
+										<Span Text="↑ 8% " TextColor="#22C55E" FontAttributes="Bold"/>
+										<Span Text="from yesterday" TextColor="#888"/>
+									</FormattedString>
+								</Label.FormattedText>
+							</Label>
+						</StackLayout>
+					</Frame>
+
+					<!-- Total Customers -->
+					<Frame Grid.Row="1" Grid.Column="0" BackgroundColor="White"
+                           CornerRadius="16" Padding="16" HasShadow="False">
+						<StackLayout Spacing="6">
+							<Frame BackgroundColor="#E8EAF6" CornerRadius="12"
+                                   WidthRequest="44" HeightRequest="44"
+                                   Padding="0" HasShadow="False" HorizontalOptions="Start">
+								<Label Text="👥" FontSize="20"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+							</Frame>
+							<Label Text="Total Customers" TextColor="#888" FontSize="12"/>
+							<Label Text="85" TextColor="#1A1A2E" FontSize="26" FontAttributes="Bold"/>
+							<Label FontSize="11">
+								<Label.FormattedText>
+									<FormattedString>
+										<Span Text="↑ 5% " TextColor="#22C55E" FontAttributes="Bold"/>
+										<Span Text="from yesterday" TextColor="#888"/>
+									</FormattedString>
+								</Label.FormattedText>
+							</Label>
+						</StackLayout>
+					</Frame>
+
+					<!-- Pending Orders -->
+					<Frame Grid.Row="1" Grid.Column="1" BackgroundColor="White"
+                           CornerRadius="16" Padding="16" HasShadow="False">
+						<StackLayout Spacing="6">
+							<Frame BackgroundColor="#FFF8E1" CornerRadius="12"
+                                   WidthRequest="44" HeightRequest="44"
+                                   Padding="0" HasShadow="False" HorizontalOptions="Start">
+								<Label Text="⏰" FontSize="20"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+							</Frame>
+							<Label Text="Pending Orders" TextColor="#888" FontSize="12"/>
+							<Label Text="15" TextColor="#1A1A2E" FontSize="26" FontAttributes="Bold"/>
+							<Label FontSize="11">
+								<Label.FormattedText>
+									<FormattedString>
+										<Span Text="↑ 3% " TextColor="#22C55E" FontAttributes="Bold"/>
+										<Span Text="from yesterday" TextColor="#888"/>
+									</FormattedString>
+								</Label.FormattedText>
+							</Label>
+						</StackLayout>
+					</Frame>
+
+				</Grid>
+
+				<!-- RECENT ORDERS -->
+				<Frame BackgroundColor="White" CornerRadius="16" Padding="16" HasShadow="False">
+					<StackLayout Spacing="12">
+
+						<Grid ColumnDefinitions="*,Auto">
+							<Label Grid.Column="0" Text="Recent Orders"
+                                   FontSize="16" FontAttributes="Bold" TextColor="#1A1A2E"/>
+							<Label Grid.Column="1" Text="View All"
+                                   TextColor="#FF6B35" FontSize="13" VerticalOptions="Center"/>
+						</Grid>
+
+						<CollectionView ItemsSource="{Binding RecentOrders}" SelectionMode="None">
+							<CollectionView.ItemTemplate>
+								<DataTemplate x:DataType="models:Order">
+									<Grid ColumnDefinitions="50,*,Auto,Auto"
+                                          ColumnSpacing="10" Padding="0,6">
+
+										<Frame Grid.Column="0" BackgroundColor="#F5F5F5"
+                                               CornerRadius="10" WidthRequest="48"
+                                               HeightRequest="48" Padding="0" HasShadow="False">
+											<Label Text="🍽️" FontSize="20"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+										</Frame>
+
+										<StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+											<Label Text="{Binding Id, StringFormat='#{0}'}"
+                                                   FontSize="13" FontAttributes="Bold" TextColor="#1A1A2E"/>
+											<Label Text="{Binding ItemName}"
+                                                   FontSize="12" TextColor="#888"/>
+										</StackLayout>
+
+										<StackLayout Grid.Column="2" VerticalOptions="Center"
+                                                     Spacing="2" HorizontalOptions="End">
+											<Label Text="{Binding Time}" FontSize="12" TextColor="#888"/>
+											<Label Text="{Binding Price, StringFormat='${0:F2}'}"
+                                                   FontSize="13" FontAttributes="Bold" TextColor="#1A1A2E"/>
+										</StackLayout>
+
+										<Frame Grid.Column="3"
+                                               BackgroundColor="{Binding StatusBg}"
+                                               CornerRadius="8" Padding="8,4"
+                                               HasShadow="False" VerticalOptions="Center">
+											<Label Text="{Binding Status}"
+                                                   TextColor="{Binding StatusColor}"
+                                                   FontSize="11" FontAttributes="Bold"/>
+										</Frame>
+
+									</Grid>
+								</DataTemplate>
+							</CollectionView.ItemTemplate>
+						</CollectionView>
+
+					</StackLayout>
+				</Frame>
+
+				<!-- POPULAR ITEMS -->
+				<Frame BackgroundColor="White" CornerRadius="16" Padding="16" HasShadow="False">
+					<StackLayout Spacing="12">
+
+						<Grid ColumnDefinitions="*,Auto">
+							<Label Grid.Column="0" Text="Popular Items"
+                                   FontSize="16" FontAttributes="Bold" TextColor="#1A1A2E"/>
+							<Label Grid.Column="1" Text="View All"
+                                   TextColor="#FF6B35" FontSize="13" VerticalOptions="Center"/>
+						</Grid>
+
+						<CollectionView ItemsSource="{Binding PopularItems}" SelectionMode="None">
+							<CollectionView.ItemTemplate>
+								<DataTemplate x:DataType="models:FoodItem">
+									<Grid ColumnDefinitions="50,*,Auto"
+                                          ColumnSpacing="10" Padding="0,6">
+
+										<Frame Grid.Column="0" BackgroundColor="#F5F5F5"
+                                               CornerRadius="10" WidthRequest="48"
+                                               HeightRequest="48" Padding="0" HasShadow="False">
+											<Label Text="🍽️" FontSize="20"
+                                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+										</Frame>
+
+										<StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+											<Label Text="{Binding Name}"
+                                                   FontSize="13" FontAttributes="Bold" TextColor="#1A1A2E"/>
+											<Label Text="{Binding Price, StringFormat='${0:F2}'}"
+                                                   FontSize="12" TextColor="#888"/>
+										</StackLayout>
+
+										<StackLayout Grid.Column="2" Orientation="Horizontal"
+                                                     VerticalOptions="Center" Spacing="4">
+											<Label Text="⭐" FontSize="14"/>
+											<Label Text="{Binding Rating}"
+                                                   FontSize="13" FontAttributes="Bold"
+                                                   TextColor="#FF6B35" VerticalOptions="Center"/>
+										</StackLayout>
+
+									</Grid>
+								</DataTemplate>
+							</CollectionView.ItemTemplate>
+						</CollectionView>
+
+					</StackLayout>
+				</Frame>
+
+				<BoxView HeightRequest="20" Color="Transparent"/>
+
+			</StackLayout>
+		</ScrollView>
+
+	</Grid>
+</ContentPage>
